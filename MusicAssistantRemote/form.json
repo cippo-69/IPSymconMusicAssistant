@@ -43,6 +43,12 @@
             ]
         },
         {
+            "type": "ValidationTextBox",
+            "name": "TileTitle",
+            "caption": "Heading in the tile (empty = none)",
+            "width": "400px"
+        },
+        {
             "type": "NumberSpinner",
             "name": "SearchLimit",
             "caption": "Search results per type",

@@ -16,6 +16,10 @@
   svg { width: 1em; height: 1em; fill: currentColor; display: block; }
 
   #ma { position: absolute; inset: 0; display: flex; flex-direction: column; padding-top: var(--ma-top); }
+  /* Überschrift statt Symcon-Kacheltitel (Titel und Vergrößern in den visuellen Einstellungen ausgeblendet) */
+  .kt { display: none; flex: none; padding: 0 12px 8px; font-size: 18px; font-weight: 400; line-height: 1.2; }
+  #ma.tt { --ma-top: 16px; }
+  #ma.tt .kt { display: block; }
   .view { display: none; flex: 1; min-height: 0; overflow-y: auto; padding: 0 12px 12px; }
   .view.active { display: block; }
 
@@ -120,6 +124,8 @@
   /* kleine Kachel: nur das Nötigste */
   @media (max-height: 330px) {
     .nav { display: none; }
+    #ma.tt { --ma-top: 8px; }
+    .kt { font-size: 14px; padding-bottom: 4px; }
     .view { display: none !important; }
     #v-now { display: block !important; }
     .cover { display: none; }
@@ -128,6 +134,7 @@
 </style>
 
 <div id="ma">
+  <div class="kt" id="kt"></div>
   <div class="view active" id="v-now">
     <div class="chips" id="nowChips"></div>
     <div id="nowBox"></div>
@@ -432,6 +439,8 @@
     switch (msg.type) {
       case 'full':
         MA.state = msg.state;
+        $('kt').textContent = MA.state.title || '';
+        $('ma').classList.toggle('tt', !!MA.state.title);
         renderAll();
         break;
       case 'player': {

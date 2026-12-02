@@ -23,6 +23,7 @@ class MusicAssistantRemote extends IPSModuleStrict
         $this->RegisterPropertyInteger('SearchLimit', 12);
         $this->RegisterPropertyBoolean('ShowTone', true);
         $this->RegisterPropertyInteger('AccentColor', 0xFD5D05);
+        $this->RegisterPropertyString('TileTitle', 'Music Assistant'); // Überschrift in der Kachel, leer = keine
 
         $this->RegisterAttributeString('State', '{}');
         $this->RegisterAttributeString('Favorites', '{}');
@@ -246,6 +247,7 @@ class MusicAssistantRemote extends IPSModuleStrict
             'connected' => is_array($info) && !empty($info['connected']),
             'players'   => $players,
             'showTone'  => $this->ReadPropertyBoolean('ShowTone'),
+            'title'     => $this->ReadPropertyString('TileTitle'),
             'types'     => json_decode($this->ReadPropertyString('MediaTypes'), true),
             'favs'      => $this->Favorites()
         ];
