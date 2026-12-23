@@ -588,10 +588,10 @@ class MusicAssistantAutomation extends IPSModuleStrict
 
         $html = '<style>.maa{height:100%;display:flex;flex-direction:column;justify-content:center;gap:2.2vmin;padding:2vmin}'
             . '.maa .bd{align-self:flex-start;font-size:clamp(9px,3.4vmin,13px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;'
-            . 'color:#fff;background:' . ($active ? '#FD5D05' : '#8a8a8a') . ';padding:.35em .8em;border-radius:99px}'
+            . 'color:#292826;background:' . ($active ? '#FD5D05' : '#C4C4C4') . ';padding:.35em .8em;border-radius:99px}'
             . '.maa .pr{font-size:clamp(11px,4.5vmin,16px);opacity:.8}'
             . '.maa .l1{font-weight:700;font-size:clamp(15px,8vmin,30px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
-            . '.maa .l2{font-size:clamp(10px,4vmin,14px);opacity:.7}.maa .m{font-size:clamp(10px,3.8vmin,13px);color:#FD5D05}</style>'
+            . '.maa .l2{font-size:clamp(10px,4vmin,14px);opacity:.7}.maa .m{font-size:clamp(10px,3.8vmin,13px);font-weight:600}</style>'
             . '<div class="maa"><span class="bd">' . $h($state) . '</span>'
             . ($prof !== '' ? '<div class="pr">' . $h($this->Translate('Day profile')) . ': ' . $h($prof) . '</div>' : '')
             . '<div class="l1">' . $h($pl !== '' ? $pl : ($open ? $this->Translate('Background music') : $this->Translate('Closed'))) . '</div>'
